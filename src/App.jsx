@@ -234,6 +234,23 @@ function App() {
             <div><span>Hours</span><p>Monday–Saturday<br />Please enquire for times</p></div>
           </div>
         </section>
+
+        <section className="legal" aria-label="Privacy and terms">
+          <article id="privacy">
+            <p className="section-index">Legal</p>
+            <h2>Privacy Policy</h2>
+            <p>At Aryfad Travels Limited, we collect only the information you choose to provide through our enquiry and contact forms, such as your name, telephone number, email address and travel requirements.</p>
+            <p>We use this information to respond to enquiries, provide travel information and communicate about the services you request. We do not sell personal information. Reasonable steps are taken to protect information shared with us, and details are retained only for as long as needed to manage customer enquiries or meet applicable legal requirements.</p>
+            <p>For privacy questions or requests relating to your information, contact Aryfad Travels through <a href="tel:+2348038262191">+234 803 826 2191</a>.</p>
+          </article>
+          <article id="terms">
+            <p className="section-index">Legal</p>
+            <h2>Terms & Conditions</h2>
+            <p>Information displayed on this website is for general travel-enquiry purposes. Availability, pricing, itineraries, travel requirements and service inclusions may change and should be confirmed directly with Aryfad Travels before making a booking or payment.</p>
+            <p>Submitting an enquiry does not create a confirmed reservation or guarantee availability. Visa decisions, airline schedules, border rules and pilgrimage arrangements remain subject to the relevant authorities and third-party providers.</p>
+            <p>Customers should review final booking terms, payment instructions, cancellation terms and refund conditions supplied for a confirmed travel arrangement before payment is made.</p>
+          </article>
+        </section>
       </main>
 
       <footer>
@@ -241,7 +258,11 @@ function App() {
           <div className="footer-brand"><span className="brand-mark">A</span><strong>ARYFAD TRAVELS</strong><p>Your journey. Our commitment.</p></div>
           <div className="footer-links"><div><span>Explore</span><a href="#about">About</a><a href="#journeys">Journeys</a><a href="#destinations">Destinations</a></div><div><span>Enquire</span><a href="#enquiry">Plan a trip</a><a href="#pilgrimage">Hajj & Umrah</a><a href="#contact">Contact</a></div></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 Aryfad Travels Limited</span><span>Privacy &nbsp;&nbsp; Terms</span></div>
+        <div className="footer-bottom">
+          <span>© 2026 Aryfad Travels Limited</span>
+          <span className="footer-legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></span>
+          <a className="built-by" href="https://tomladsolutions.com" target="_blank" rel="noreferrer">Built by Tomlad Solutions</a>
+        </div>
       </footer>
 
       <a className="whatsapp" href="https://wa.me/2348038262191?text=Hello%20Aryfad%20Travels%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Contact Aryfad Travels on WhatsApp">
