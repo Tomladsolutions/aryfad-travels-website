@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const journeys = [
@@ -41,6 +41,23 @@ function Arrow({ diagonal = false }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formSent, setFormSent] = useState(false)
+  const [legalModal, setLegalModal] = useState(null)
+
+  useEffect(() => {
+    if (!legalModal) return
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setLegalModal(null)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [legalModal])
 
   const submitEnquiry = (event) => {
     event.preventDefault()
@@ -235,22 +252,6 @@ function App() {
           </div>
         </section>
 
-        <section className="legal" aria-label="Privacy and terms">
-          <article id="privacy">
-            <p className="section-index">Legal</p>
-            <h2>Privacy Policy</h2>
-            <p>At Aryfad Travels Limited, we collect only the information you choose to provide through our enquiry and contact forms, such as your name, telephone number, email address and travel requirements.</p>
-            <p>We use this information to respond to enquiries, provide travel information and communicate about the services you request. We do not sell personal information. Reasonable steps are taken to protect information shared with us, and details are retained only for as long as needed to manage customer enquiries or meet applicable legal requirements.</p>
-            <p>For privacy questions or requests relating to your information, contact Aryfad Travels through <a href="tel:+2348038262191">+234 803 826 2191</a>.</p>
-          </article>
-          <article id="terms">
-            <p className="section-index">Legal</p>
-            <h2>Terms & Conditions</h2>
-            <p>Information displayed on this website is for general travel-enquiry purposes. Availability, pricing, itineraries, travel requirements and service inclusions may change and should be confirmed directly with Aryfad Travels before making a booking or payment.</p>
-            <p>Submitting an enquiry does not create a confirmed reservation or guarantee availability. Visa decisions, airline schedules, border rules and pilgrimage arrangements remain subject to the relevant authorities and third-party providers.</p>
-            <p>Customers should review final booking terms, payment instructions, cancellation terms and refund conditions supplied for a confirmed travel arrangement before payment is made.</p>
-          </article>
-        </section>
       </main>
 
       <footer>
@@ -260,10 +261,40 @@ function App() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Aryfad Travels Limited</span>
-          <span className="footer-legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></span>
+          <span className="footer-legal">
+            <button type="button" onClick={() => setLegalModal('privacy')}>Privacy Policy</button>
+            <button type="button" onClick={() => setLegalModal('terms')}>Terms &amp; Conditions</button>
+          </span>
           <a className="built-by" href="https://tomladsolutions.com" target="_blank" rel="noreferrer">Built by Tomlad Solutions</a>
         </div>
       </footer>
+
+      {legalModal && (
+        <div className="legal-modal-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setLegalModal(null)
+        }}>
+          <section className="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+            <button className="legal-modal-close" type="button" aria-label="Close" onClick={() => setLegalModal(null)}>×</button>
+            {legalModal === 'privacy' ? (
+              <>
+                <p className="section-index">Legal</p>
+                <h2 id="legal-modal-title">Privacy Policy</h2>
+                <p>At Aryfad Travels Limited, we collect only the information you choose to provide through our enquiry and contact forms, such as your name, telephone number, email address and travel requirements.</p>
+                <p>We use this information to respond to enquiries, provide travel information and communicate about the services you request. We do not sell personal information. Reasonable steps are taken to protect information shared with us, and details are retained only for as long as needed to manage customer enquiries or meet applicable legal requirements.</p>
+                <p>For privacy questions or requests relating to your information, contact Aryfad Travels through <a href="tel:+2348038262191">+234 803 826 2191</a>.</p>
+              </>
+            ) : (
+              <>
+                <p className="section-index">Legal</p>
+                <h2 id="legal-modal-title">Terms &amp; Conditions</h2>
+                <p>Information displayed on this website is for general travel-enquiry purposes. Availability, pricing, itineraries, travel requirements and service inclusions may change and should be confirmed directly with Aryfad Travels before making a booking or payment.</p>
+                <p>Submitting an enquiry does not create a confirmed reservation or guarantee availability. Visa decisions, airline schedules, border rules and pilgrimage arrangements remain subject to the relevant authorities and third-party providers.</p>
+                <p>Customers should review final booking terms, payment instructions, cancellation terms and refund conditions supplied for a confirmed travel arrangement before payment is made.</p>
+              </>
+            )}
+          </section>
+        </div>
+      )}
 
       <a className="whatsapp" href="https://wa.me/2348038262191?text=Hello%20Aryfad%20Travels%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Contact Aryfad Travels on WhatsApp">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2.1 7L3 29l6.4-2c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm7.6 18.2c-.3.8-1.7 1.5-2.4 1.6-.7.1-1.5.2-2.5-.2-.6-.2-1.4-.4-2.4-.9-4.2-1.8-6.9-6.1-7.1-6.4-.2-.3-1.7-2.2-1.7-4.2 0-2 1.1-3 1.5-3.4.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .8.7.3.8 1 2.5 1.1 2.7.1.2.1.5 0 .7-.1.3-.2.5-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.2.8-.1.3-.3 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.3.1 2.1 1 2.5 1.2.3.2.6.3.7.5.1.1.1.8-.2 1.6Z"/></svg>
